@@ -385,12 +385,25 @@ table.sz-t{width:100%;border-collapse:collapse;background:var(--sf);border-radiu
 .sz-t th:first-child,.sz-t td:first-child{position:sticky;left:0;background:var(--sf);z-index:1}.sz-t th:first-child{background:var(--sf2)}
 .sz-t td{font-variant-numeric:tabular-nums}
 .szfit{margin-top:20px}.szfit>input{position:absolute;opacity:0;pointer-events:none}
-.szfit>label{display:inline-flex;padding:10px 18px;border-radius:99px;border:1px solid var(--line);margin:0 8px 8px 0;cursor:pointer;font-weight:600;font-size:14px;background:var(--sf)}
-.szfit>input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.szfit>input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-.szhint{font-size:13px;margin:14px 0 0}@media(min-width:900px){.szhint{display:none}}
+.szrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.szrow label{display:inline-flex;justify-content:center;padding:10px 18px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px;background:var(--sf);transition:background .2s,color .2s,border-color .2s}
+.szsizes span{font-size:13px;margin-right:2px}.szsizes label{min-width:52px;padding:9px 12px}
+#szf1:checked~.szfits label[for=szf1],#szf2:checked~.szfits label[for=szf2],#szs0:checked~.szsizes label[for=szs0],#szs1:checked~.szsizes label[for=szs1],#szs2:checked~.szsizes label[for=szs2],#szs3:checked~.szsizes label[for=szs3]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.szfit>input:focus-visible~.szrow label{outline-offset:2px}
 .szp{display:none}.szp h2{font-size:18px;margin:18px 0 10px}
 #szf1:checked~.szp1,#szf2:checked~.szp2{display:block}
+.szc{display:none;gap:12px;margin-top:6px}
+#szs0:checked~.szp .szc0,#szs1:checked~.szp .szc1,#szs2:checked~.szp .szc2,#szs3:checked~.szp .szc3{display:grid;animation:szin .3s ease}
+@keyframes szin{from{opacity:0;transform:translateY(6px)}}
+.szcard{background:var(--sf);border-radius:var(--r);padding:16px 16px 6px;box-shadow:var(--sh)}
+.szcard h3{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.szcard dl{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.szcard dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.szcard dt{color:var(--mut);font-size:13.5px}.szcard dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.szcard dd small{font-weight:500;font-size:11px;color:var(--mut);margin-left:2px}
+@media(max-width:380px){.szcard dl{grid-template-columns:1fr}}
+.sztabs{display:none}
+@media(min-width:900px){.szsizes{display:none}.sztabs{display:block}.szc,#szs0:checked~.szp .szc0,#szs1:checked~.szp .szc1,#szs2:checked~.szp .szc2,#szs3:checked~.szp .szc3{display:none}}
 .scroll{overflow-x:auto}
 .contact{display:grid;gap:18px}
 @media(min-width:900px){.contact{grid-template-columns:5fr 7fr}}
@@ -690,13 +703,15 @@ const SZ={slim:{top:[[18,40,14,9,23,30,32,15],[19,43,15,9.5,24,31,33.5,16.5],[20
 loose:{top:[[18.5,42,15,9,23,30,33,15],[19.5,45,16,9.5,24,31,35,16.5],[20.5,48,17,10,25,32,35,18],[22,51,18,11,25,33.5,36,19]],pant:[[34,40,25,38,14],[36,42,27,40,14],[40,45,30,41,15],[44,47,33,41,16]]}};
 const szTable=(cols,rows)=>`<div class="scroll"><table class="sz-t"><thead><tr><th>Size</th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${["M","L","XL","2XL"][i]}</b></td>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const TOPC=["Shoulder","Chest","Sleeve width","Short sleeve","Long sleeve","Shirt length","Long top length","Neck"],PANTC=["Waist","Hip","Thigh","Trouser length","Trouser hem"];
+const SZN=["M","L","XL","2XL"];
+const szCards=(k,i)=>`<div class="szc szc${i}"><div class="szcard"><h3>Top</h3><dl>${TOPC.map((c,j)=>`<div><dt>${c}</dt><dd>${SZ[k].top[i][j]}<small>in</small></dd></div>`).join("")}</dl></div><div class="szcard"><h3>Trousers</h3><dl>${PANTC.map((c,j)=>`<div><dt>${c}</dt><dd>${SZ[k].pant[i][j]}<small>in</small></dd></div>`).join("")}</dl></div></div>`;
 V.sizing=()=>`<section class="band page" style="padding-top:28px"><div class="wrap"><h1 class="disp">Size guide</h1>
-  <p class="prose muted">All measurements are in inches and are taken from the garment, not the body. The easiest way to choose: lay a shirt and trousers that fit you well flat, measure them, and pick the size closest to those numbers. Still unsure? Send us your height and weight on WhatsApp and we'll recommend a size.</p>
-  <p class="szhint muted">Swipe the tables sideways to see every measurement →</p>
-  <div class="szfit"><input type="radio" name="szf" id="szf1" checked><label for="szf1">Slim fit (kaftan)</label><input type="radio" name="szf" id="szf2"><label for="szf2">Loose fit</label>
-  ${["slim","loose"].map((k,i)=>`<div class="szp szp${i+1}"><h2>Top</h2>${szTable(TOPC,SZ[k].top)}<h2>Trousers</h2>${szTable(PANTC,SZ[k].pant)}</div>`).join("")}</div>
-  <div class="prose"><h2>How to measure a garment</h2><p><b>Shoulder:</b> seam to seam across the back.<br><b>Chest:</b> across the chest just under the arms, then double it.<br><b>Shirt length:</b> from the top of the shoulder to the hem.<br><b>Waist:</b> across the waistband, then double it.<br><b>Trouser length:</b> from the waistband to the hem, along the outside leg.</p></div>
-  <a class="btn btn-wa" data-wa-link target="_blank" rel="noopener" style="margin-top:12px">${ico("i-wa")} Ask about sizing</a></div></section>`;
+  <p class="prose muted">All measurements are in inches and are taken from the garment, not the body. The easiest way to choose: lay a shirt and trousers that fit you well flat, measure them, and pick the size closest to those numbers.</p>
+  <div class="szfit"><input type="radio" name="szf" id="szf1" checked><input type="radio" name="szf" id="szf2">${SZN.map((n,i)=>`<input type="radio" name="szs" id="szs${i}" ${i===1?"checked":""}>`).join("")}
+  <div class="szrow szfits"><label for="szf1">Slim fit (kaftan)</label><label for="szf2">Loose fit</label></div>
+  <div class="szrow szsizes"><span class="muted">Size</span>${SZN.map((n,i)=>`<label for="szs${i}">${n}</label>`).join("")}</div>
+  ${["slim","loose"].map((k,f)=>`<div class="szp szp${f+1}"><div class="sztabs"><h2>Top</h2>${szTable(TOPC,SZ[k].top)}<h2>Trousers</h2>${szTable(PANTC,SZ[k].pant)}</div>${SZN.map((n,i)=>szCards(k,i)).join("")}</div>`).join("")}</div>
+  <div class="prose"><h2>How to measure a garment</h2><p><b>Shoulder:</b> seam to seam across the back.<br><b>Chest:</b> across the chest just under the arms, then double it.<br><b>Shirt length:</b> from the top of the shoulder to the hem.<br><b>Waist:</b> across the waistband, then double it.<br><b>Trouser length:</b> from the waistband to the hem, along the outside leg.</p></div></div></section>`;
 V.about=()=>`<section class="band page" style="padding-top:28px"><div class="wrap" style="display:grid;gap:28px">
   <div class="prose"><h1 class="disp">Style that speaks.</h1>
   <p>${CONFIG.brand} dresses the modern man for every moment: the office, the wedding, the brunch and the weekend. We bring together well-cut two-piece sets, kaftans and premium co-ords, in colours that stand out and fits that feel right.</p>
