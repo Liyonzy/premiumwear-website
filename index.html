@@ -271,14 +271,29 @@ body.pp .fab{display:none}
 .deliv ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
 .deliv li{display:flex;gap:12px;align-items:flex-start}
 .deliv li .ico{color:var(--gold);margin-top:2px}
-.deliv .art{background:linear-gradient(160deg,var(--sf2),var(--bg));min-height:260px;position:relative;overflow:hidden}
-.deliv .art svg{position:absolute;inset:0;width:100%;height:100%}
-@media(min-width:900px){.deliv{grid-template-columns:1fr 1fr}}
-.rider{animation:ride 3.2s ease-in-out infinite}
-@keyframes ride{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
-.whl{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
-.road{animation:road 1.2s linear infinite}
-@keyframes road{to{stroke-dashoffset:-60}}
+.deliv .art{position:relative;min-height:340px;overflow:hidden;background:var(--win);isolation:isolate}
+.deliv .art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;animation:dzoom 18s ease-in-out infinite alternate;z-index:-2}
+.deliv .art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,7,.15) 0%,rgba(10,9,7,.35) 45%,rgba(10,9,7,.88) 100%)}
+@keyframes dzoom{to{transform:scale(1.08)}}
+.dchip{position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:rgba(20,18,15,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5efe4;font-size:12.5px;font-weight:600;letter-spacing:.02em;border:1px solid rgba(233,200,134,.25)}
+.dchip i{width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 0 0 rgba(58,208,122,.6);animation:dping 1.8s infinite}
+@keyframes dping{70%{box-shadow:0 0 0 8px rgba(58,208,122,0)}100%{box-shadow:0 0 0 0 rgba(58,208,122,0)}}
+.dtrack{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:20px;background:rgba(22,20,17,.62);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.1);color:#f5efe4;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.dtrack .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.dtrack .h b{font-size:15px;white-space:nowrap}.dtrack .h span{white-space:nowrap}.dtrack .h span{font-size:12px;color:#c9bfae}
+.dsteps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.dsteps::before,.dsteps::after{content:"";position:absolute;top:13px;left:12.5%;right:12.5%;height:2px;background:rgba(255,255,255,.14)}
+.dsteps::after{background:linear-gradient(90deg,#c99a4a,#e9c886);right:auto;width:0;animation:dfill 6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes dfill{0%,8%{width:0}30%{width:25%}55%{width:50%}80%,100%{width:75%}}
+.dsteps div{display:grid;justify-items:center;gap:7px;text-align:center;font-size:11.5px;color:#c9bfae;position:relative;z-index:1}
+.dsteps svg{width:28px;height:28px;padding:6px;border-radius:50%;background:#2a2620;stroke:#c9bfae;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:don 6s infinite;box-sizing:border-box}
+.dsteps div:nth-child(2) svg{animation-delay:.0s;animation-name:don2}.dsteps div:nth-child(3) svg{animation-name:don3}.dsteps div:nth-child(4) svg{animation-name:don4}
+@keyframes don{0%,100%{background:#c99a4a;stroke:#15130f}}
+@keyframes don2{0%,25%{background:#2a2620;stroke:#c9bfae}30%,100%{background:#c99a4a;stroke:#15130f}}
+@keyframes don3{0%,50%{background:#2a2620;stroke:#c9bfae}55%,100%{background:#c99a4a;stroke:#15130f}}
+@keyframes don4{0%,75%{background:#2a2620;stroke:#c9bfae}80%,100%{background:#c99a4a;stroke:#15130f}}
+@media(prefers-reduced-motion:reduce){.deliv .art>img,.dsteps::after,.dsteps svg,.dchip i{animation:none}.dsteps::after{width:75%}.dsteps svg{background:#c99a4a;stroke:#15130f}}
+@media(min-width:900px){.deliv{grid-template-columns:1fr 1fr}.deliv .art{min-height:420px}.dtrack{left:24px;right:24px;bottom:24px}.dchip{top:24px;left:24px}}
 .steps3{display:grid;gap:12px;counter-reset:s}
 .steps3 div{background:var(--sf);border-radius:var(--r);padding:20px;display:grid;gap:6px}
 .steps3 b{font-size:17px}
@@ -597,24 +612,11 @@ const deliveryHTML=()=>`<div class="deliv"><div class="txt">
   <li>${ico("i-bolt")}<div><b>Same-day delivery</b><br><span class="muted">Order before 2pm for same-day delivery within Accra.</span></div></li>
   <li>${ico("i-chat")}<div><b>WhatsApp updates</b><br><span class="muted">We confirm your order and keep you posted until it arrives.</span></div></li></ul>
  </div><div class="art">${riderSVG()}</div></div>`;
-const riderSVG=()=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="300" cy="80" r="46" fill="var(--gold)" opacity=".18"/>
-<path d="M0 238h400" stroke="var(--line)" stroke-width="3"/>
-<path class="road" d="M0 252h400" stroke="var(--mut)" stroke-width="3" stroke-dasharray="30 30" opacity=".5"/>
-<g fill="var(--mut)" opacity=".25"><rect x="20" y="150" width="40" height="88" rx="4"/><rect x="66" y="120" width="34" height="118" rx="4"/><rect x="330" y="140" width="50" height="98" rx="4"/></g>
-<g class="rider" transform="translate(110 92)">
- <circle class="whl" cx="38" cy="128" r="22" fill="none" stroke="var(--ink)" stroke-width="7"/>
- <circle class="whl" cx="168" cy="128" r="22" fill="none" stroke="var(--ink)" stroke-width="7"/>
- <circle cx="38" cy="128" r="5" fill="var(--ink)"/><circle cx="168" cy="128" r="5" fill="var(--ink)"/>
- <path d="M38 128l30-36h56l20 36" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>
- <path d="M58 98h80c14 0 24 8 30 22l-20 6-12-12H70z" fill="var(--gold)"/>
- <rect x="14" y="56" width="52" height="42" rx="6" fill="var(--ink)"/>
- <text x="40" y="82" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="11" fill="var(--gold2)">PW</text>
- <path d="M150 92l12-26h14" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
- <path d="M96 96l14-44 26 10-6 18 20 14" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M112 54l30 14" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
- <circle cx="118" cy="30" r="15" fill="var(--gold2)"/><path d="M103 30a15 15 0 0 1 30 0z" fill="var(--ink)"/><rect x="118" y="26" width="16" height="5" rx="2" fill="var(--ink)" opacity=".6"/>
-</g></svg>`;
+const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const riderSVG=()=>{const p=byId["mens-white-royal-blue-2-piece-kaftan-set"]||PRODUCTS[0];return `<img src="${img(p.i[0],960)}" srcset="${srcset(p.i[0])}" sizes="(min-width:900px) 50vw,100vw" loading="lazy" alt="" width="720" height="960">
+<span class="dchip"><i></i>Same-day in Accra</span>
+<div class="dtrack" aria-hidden="true"><div class="h"><b>How your order moves</b><span>All 16 regions</span></div>
+<div class="dsteps"><div>${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}Confirmed</div><div>${ic('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>')}Packed</div><div>${ic('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>')}On the way</div><div>${ic('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>')}Delivered</div></div></div>`};
 
 let homeShown=12;
 V.shop=(col,q="")=>{
