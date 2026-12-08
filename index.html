@@ -382,6 +382,15 @@ body.pp .fab{display:none}
 table.sz-t{width:100%;border-collapse:collapse;background:var(--sf);border-radius:var(--r);overflow:hidden;font-size:15px}
 .sz-t th,.sz-t td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 .sz-t th{background:var(--sf2);font-weight:600}
+.sz-t th:first-child,.sz-t td:first-child{position:sticky;left:0;background:var(--sf);z-index:1}.sz-t th:first-child{background:var(--sf2)}
+.sz-t td{font-variant-numeric:tabular-nums}
+.szfit{margin-top:20px}.szfit>input{position:absolute;opacity:0;pointer-events:none}
+.szfit>label{display:inline-flex;padding:10px 18px;border-radius:99px;border:1px solid var(--line);margin:0 8px 8px 0;cursor:pointer;font-weight:600;font-size:14px;background:var(--sf)}
+.szfit>input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.szfit>input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.szhint{font-size:13px;margin:14px 0 0}@media(min-width:900px){.szhint{display:none}}
+.szp{display:none}.szp h2{font-size:18px;margin:18px 0 10px}
+#szf1:checked~.szp1,#szf2:checked~.szp2{display:block}
 .scroll{overflow-x:auto}
 .contact{display:grid;gap:18px}
 @media(min-width:900px){.contact{grid-template-columns:5fr 7fr}}
@@ -677,15 +686,16 @@ V.product=id=>{
 
 V.wishlist=()=>`<section class="band page" style="padding-top:28px"><div class="wrap"><h1 class="disp">Wishlist</h1>
   ${wish.length?`<div class="grid">${wish.map(id=>card(byId[id])).join("")}</div>`:`<div class="empty">${ico("i-heart")}<p>Nothing saved yet. Tap the heart on any style to keep it here.</p><a class="btn btn-ink" href="#/shop">Browse styles</a></div>`}</div></section>`;
+const SZ={slim:{top:[[18,40,14,9,23,30,32,15],[19,43,15,9.5,24,31,33.5,16.5],[20,46,16,10,25,32,34.5,18],[22,49,17,11,25,33.5,36,19]],pant:[[34,40,24,38,13.5],[36,42,26,40,14],[40,45,29,41,15],[44,47,32,41,16]]},
+loose:{top:[[18.5,42,15,9,23,30,33,15],[19.5,45,16,9.5,24,31,35,16.5],[20.5,48,17,10,25,32,35,18],[22,51,18,11,25,33.5,36,19]],pant:[[34,40,25,38,14],[36,42,27,40,14],[40,45,30,41,15],[44,47,33,41,16]]}};
+const szTable=(cols,rows)=>`<div class="scroll"><table class="sz-t"><thead><tr><th>Size</th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${["M","L","XL","2XL"][i]}</b></td>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const TOPC=["Shoulder","Chest","Sleeve width","Short sleeve","Long sleeve","Shirt length","Long top length","Neck"],PANTC=["Waist","Hip","Thigh","Trouser length","Trouser hem"];
 V.sizing=()=>`<section class="band page" style="padding-top:28px"><div class="wrap"><h1 class="disp">Size guide</h1>
-  <p class="prose muted">Our sets run true to size with a relaxed fit. Measurements are body measurements in inches. Between sizes? Take the larger one, or message us on WhatsApp with your height and weight and we'll recommend a size.</p>
-  <div class="scroll" style="margin-top:20px"><table class="sz-t"><thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th><th>Height guide</th></tr></thead><tbody>
-  <tr><td><b>M</b></td><td>38–40</td><td>32–34</td><td>38–40</td><td>5'6"–5'9"</td></tr>
-  <tr><td><b>L</b></td><td>41–43</td><td>35–37</td><td>41–43</td><td>5'8"–5'11"</td></tr>
-  <tr><td><b>XL</b></td><td>44–46</td><td>38–40</td><td>44–46</td><td>5'10"–6'1"</td></tr>
-  <tr><td><b>2XL</b></td><td>47–49</td><td>41–43</td><td>47–49</td><td>6'0"–6'3"</td></tr></tbody></table></div>
-  <p class="muted" style="font-size:13px">Please confirm these measurements against your supplier's chart before launch.</p>
-  <div class="prose"><h2>How to measure</h2><p><b>Chest:</b> around the fullest part, under the arms.<br><b>Waist:</b> around your natural waistline.<br><b>Hip:</b> around the widest part of your hips.</p></div>
+  <p class="prose muted">All measurements are in inches and are taken from the garment, not the body. The easiest way to choose: lay a shirt and trousers that fit you well flat, measure them, and pick the size closest to those numbers. Still unsure? Send us your height and weight on WhatsApp and we'll recommend a size.</p>
+  <p class="szhint muted">Swipe the tables sideways to see every measurement →</p>
+  <div class="szfit"><input type="radio" name="szf" id="szf1" checked><label for="szf1">Slim fit (kaftan)</label><input type="radio" name="szf" id="szf2"><label for="szf2">Loose fit</label>
+  ${["slim","loose"].map((k,i)=>`<div class="szp szp${i+1}"><h2>Top</h2>${szTable(TOPC,SZ[k].top)}<h2>Trousers</h2>${szTable(PANTC,SZ[k].pant)}</div>`).join("")}</div>
+  <div class="prose"><h2>How to measure a garment</h2><p><b>Shoulder:</b> seam to seam across the back.<br><b>Chest:</b> across the chest just under the arms, then double it.<br><b>Shirt length:</b> from the top of the shoulder to the hem.<br><b>Waist:</b> across the waistband, then double it.<br><b>Trouser length:</b> from the waistband to the hem, along the outside leg.</p></div>
   <a class="btn btn-wa" data-wa-link target="_blank" rel="noopener" style="margin-top:12px">${ico("i-wa")} Ask about sizing</a></div></section>`;
 V.about=()=>`<section class="band page" style="padding-top:28px"><div class="wrap" style="display:grid;gap:28px">
   <div class="prose"><h1 class="disp">Style that speaks.</h1>
