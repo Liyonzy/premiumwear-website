@@ -79,9 +79,36 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .dh h3{margin:0;font-size:18px}
 .db{flex:1;overflow-y:auto;padding:16px 20px;overscroll-behavior:contain}
 .df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
-.mnav a{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:600;opacity:0;transform:translateX(-14px);transition:.35s}
+/* mobile menu */
+#menu{width:min(78vw,340px);border-radius:0 26px 26px 0;overflow:hidden;background:var(--sf)}
+.mtop{position:relative;background:var(--win);color:var(--onwin);padding:18px 16px 20px 20px;overflow:hidden}
+.mtop::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,154,74,.45),transparent);pointer-events:none}
+.mtop .row1{display:flex;align-items:center;justify-content:space-between;position:relative}
+.mtop .logo b{color:var(--onwin);font-size:15px}
+.mtop .hbtn{color:var(--onwin);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08)}
+.mtop p{margin:14px 0 0;font-size:11px;letter-spacing:.14em;color:var(--gold2);font-weight:600;position:relative}
+#menu .db{padding:10px 12px}
+.mnav{display:grid;gap:2px}
+.mnav a{display:flex;align-items:center;gap:14px;padding:8px 12px;border-radius:14px;font-size:15.5px;font-weight:600;opacity:0;transform:translateX(-14px);transition:opacity .35s,transform .35s,background .2s}
+.mnav a .mi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--sf2);color:var(--gold);flex:none}
+.mnav a .mi .ico{width:19px;height:19px}
+.mnav a .ar{margin-left:auto;color:var(--mut);font-size:18px}
+.mnav a.on{background:color-mix(in srgb,var(--gold) 13%,transparent)}
+.mnav a.on .mi{background:var(--gold);color:#fff}
+.mnav a:active{background:var(--sf2)}
 .drawer.on .mnav a{opacity:1;transform:none}
-.mnav a:nth-child(2){transition-delay:.04s}.mnav a:nth-child(3){transition-delay:.08s}.mnav a:nth-child(4){transition-delay:.12s}.mnav a:nth-child(5){transition-delay:.16s}.mnav a:nth-child(6){transition-delay:.2s}.mnav a:nth-child(7){transition-delay:.24s}
+.mnav a:nth-child(2){transition-delay:.03s}.mnav a:nth-child(3){transition-delay:.06s}.mnav a:nth-child(4){transition-delay:.09s}.mnav a:nth-child(5){transition-delay:.12s}.mnav a:nth-child(6){transition-delay:.15s}.mnav a:nth-child(7){transition-delay:.18s}.mnav a:nth-child(8){transition-delay:.21s}
+.mlbl{font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:600;margin:14px 12px 6px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}
+.mchips a{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-weight:500}
+.mfoot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
+.mfoot .btn{min-height:46px;font-size:14px}
+.mfoot .mrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mfoot .mrow a{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.mfoot .mrow a .ico{width:16px;height:16px}
+.mtheme{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--sf2)}
+.mtheme .ico{width:16px;height:16px}
+#menu .socials{margin:0;gap:8px}#menu .socials a{width:36px;height:36px}#menu .socials:empty{display:none}
 .socials{display:flex;gap:10px;margin-top:22px}
 .socials a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
 /* cart */
@@ -280,6 +307,44 @@ body.pp .fab{display:none}
 @media(max-width:899px){.buybar{position:fixed;left:0;right:0;bottom:0;z-index:46;margin:0;background:var(--sf);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}body.pp{padding-bottom:84px}body.pp .bnav{display:none}body.pp .toast{bottom:90px}}
 @media(max-width:420px){.buybar .wa-t{display:none}.buybar .btn-wa{width:48px;padding:0}}
 .notice{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-top:14px}
+/* checkout */
+.co{display:grid;gap:18px;padding-top:18px;align-items:start}
+.co h1{font-size:clamp(28px,4.4vw,44px);margin:0}
+.costeps{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut);margin:6px 0 4px}
+.costeps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;border:1.5px solid var(--line);font-size:11px;margin-right:6px}
+.costeps span{display:flex;align-items:center}.costeps span.on{color:var(--ink)}.costeps span.on i{background:var(--gold);border-color:var(--gold);color:#fff}
+.costeps b{flex:1;max-width:36px;height:1.5px;background:var(--line)}
+.cocard{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cocard h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.cocard h2 .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.cogrid{display:grid;gap:12px}
+@media(min-width:600px){.cogrid.two{grid-template-columns:1fr 1fr}}
+.fld .opt{font-size:12px;opacity:.7}
+.fld.bad input,.fld.bad select{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.opts{display:grid;gap:10px}
+.opt-c{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt-c input{accent-color:var(--gold);width:18px;height:18px;margin:2px 0 0;flex:none}
+.opt-c b{display:block;font-size:14.5px}.opt-c small{color:var(--mut);font-size:13px;line-height:1.4}
+.opt-c .ico{margin-left:auto;color:var(--gold);flex:none}
+.opt-c:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.cosum{position:sticky;top:calc(var(--hh) + 16px)}
+.coi{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.coi .im{position:relative}.coi img{width:54px;height:68px;object-fit:cover;border-radius:10px;background:var(--sf2)}
+.coi .im em{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.coi h4{margin:0;font-size:13.5px;line-height:1.3;font-weight:600}.coi small{color:var(--mut);font-size:12.5px}
+.cosum .sum{margin-top:10px}
+.coerr{color:#c0392b;font-size:13px;text-align:center;margin:0;min-height:1em}
+.cosecure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--mut)}
+.cosecure .ico{width:16px;height:16px}
+.cobar{display:grid;gap:8px}
+@media(min-width:900px){.co{grid-template-columns:1.35fr 1fr;gap:28px}.co .head{grid-column:1/-1}}
+@media(max-width:899px){.cobar{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--sf);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(0,0,0,.4)}body.cp{padding-bottom:96px}body.cp .bnav,body.cp .fab{display:none}.cosum{position:static}}
+@media(min-width:900px){.cobar .tl{display:none!important}}
+.cobar .tl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.cobar .tl b{color:var(--ink);font-size:16px}
+.cook{text-align:center;max-width:520px;margin:0 auto;display:grid;gap:14px;justify-items:center;padding-top:30px}
+.cook .tick{width:76px;height:76px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:38px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.cook .ref{font-family:ui-monospace,monospace;background:var(--sf2);padding:6px 12px;border-radius:8px;font-size:14px}
 /* pages */
 .page h1{font-size:clamp(30px,4.6vw,52px);margin:0 0 14px}
 .prose{max-width:68ch;font-size:16.5px}
@@ -391,10 +456,20 @@ footer .socials a{border-color:#2f2a24;color:#fff}
 
 <div class="scrim" data-act="close"></div>
 <aside class="drawer left" id="menu" aria-label="Menu">
-  <div class="dh"><a href="#/" class="logo"><svg><use href="#mark"/></svg><b>PREMIUMWEAR</b></a><button class="hbtn" data-act="close" aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="mtop"><div class="row1"><a href="#/" class="logo"><svg><use href="#mark"/></svg><b>PREMIUMWEAR</b></a><button class="hbtn" data-act="close" aria-label="Close menu"><svg class="ico"><use href="#i-x"/></svg></button></div><p>STYLE THAT SPEAKS</p></div>
   <div class="db"><nav class="mnav">
-    <a href="#/">Home <span>›</span></a><a href="#/shop">Shop all <span>›</span></a><a href="#/shop/kaftans">Kaftans <span>›</span></a><a href="#/shop/casual">Casual sets <span>›</span></a><a href="#/sizing">Size guide <span>›</span></a><a href="#/about">About us <span>›</span></a><a href="#/contact">Contact <span>›</span></a>
-  </nav><div class="socials" data-socials></div></div>
+    <a href="#/" data-m="home"><span class="mi"><svg class="ico"><use href="#i-home"/></svg></span>Home<span class="ar">›</span></a>
+    <a href="#/shop" data-m="shop"><span class="mi"><svg class="ico"><use href="#i-grid"/></svg></span>Shop all<span class="ar">›</span></a>
+    <a href="#/wishlist" data-m="wishlist"><span class="mi"><svg class="ico"><use href="#i-heart"/></svg></span>Wishlist<span class="ar">›</span></a>
+    <a href="#/sizing" data-m="sizing"><span class="mi"><svg class="ico"><use href="#i-ruler"/></svg></span>Size guide<span class="ar">›</span></a>
+    <a href="#/policies" data-m="policies"><span class="mi"><svg class="ico"><use href="#i-truck"/></svg></span>Delivery &amp; exchanges<span class="ar">›</span></a>
+    <a href="#/about" data-m="about"><span class="mi"><svg class="ico"><use href="#i-chat"/></svg></span>About us<span class="ar">›</span></a>
+    <a href="#/contact" data-m="contact"><span class="mi"><svg class="ico"><use href="#i-phone"/></svg></span>Contact<span class="ar">›</span></a>
+  </nav>
+  <div class="mlbl">COLLECTIONS</div>
+  <div class="mchips"><a href="#/shop/kaftans">Kaftans</a><a href="#/shop/casual">Casual sets</a><a href="#/shop/executive">Executive</a><a href="#/shop/occasion">Occasion</a><a href="#/shop/coord">Co-ords</a><a href="#/shop/offers">Offers</a></div></div>
+  <div class="mfoot"><a class="btn btn-wa" data-wa-link target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
+    <div class="mrow"><button class="mtheme" data-act="theme"><svg class="ico"><use href="#i-moon"/></svg><span data-thl>Dark mode</span></button><div class="socials" data-socials></div></div></div>
 </aside>
 <aside class="drawer right" id="cart" aria-label="Shopping bag">
   <div class="dh"><h3>Your bag <span class="muted" style="font-weight:400" data-cct></span></h3><button class="hbtn" data-act="close" aria-label="Close bag"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -436,7 +511,7 @@ let wish=store.get("wish",[]).filter(id=>byId[id]);
 const waURL=t=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
 
 /* theme */
-const setTheme=t=>{document.documentElement.dataset.theme=t;$("#themeIco").setAttribute("href",t==="dark"?"#i-sun":"#i-moon");store.set("theme",t);document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0f0e0c":"#ffffff"};
+const setTheme=t=>{document.documentElement.dataset.theme=t;$("#themeIco").setAttribute("href",t==="dark"?"#i-sun":"#i-moon");store.set("theme",t);$$("[data-thl]").forEach(e=>{e.textContent=t==="dark"?"Light mode":"Dark mode";e.previousElementSibling.firstElementChild.setAttribute("href",t==="dark"?"#i-sun":"#i-moon")});document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0f0e0c":"#ffffff"};
 setTheme(store.get("theme","light"));
 
 /* static bits */
@@ -619,6 +694,55 @@ V.policies=()=>`<section class="band page" style="padding-top:28px"><div class="
   <h2>Exchanges</h2><p>Wrong size? Exchange unworn items with tags within 3 days of delivery. Message us on WhatsApp to arrange it.</p>
   <h2>Questions</h2><p>Message us on WhatsApp any time during opening hours: ${esc(CONFIG.hours)}.</p>
   <p class="muted" style="font-size:13px">Review these terms and adjust them to your own policy before launch.</p></div></section>`;
+const REGIONS=["Greater Accra","Ashanti","Central","Eastern","Western","Western North","Volta","Oti","Northern","Savannah","North East","Upper East","Upper West","Bono","Bono East","Ahafo"];
+V.checkout=()=>{
+  const last=store.get("lastOrder",null);
+  if(location.hash.startsWith("#/checkout/done")&&last)return `<section class="band page"><div class="wrap cook">
+    <div class="tick">✓</div><h1 class="disp" style="margin:0">Thank you, ${esc(last.n.split(" ")[0])}!</h1>
+    <p class="muted" style="margin:0">Your order was sent to us on WhatsApp. We'll confirm stock, the delivery fee and payment with you there.</p>
+    <span class="ref">Order ${esc(last.ref)}</span>
+    <p class="muted" style="margin:0;font-size:14px">${last.items} item${last.items>1?"s":""} · ${ghs(last.total)} + delivery</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-wa" href="${esc(last.wa)}" target="_blank" rel="noopener">${ico("i-wa")} Open WhatsApp again</a><a class="btn btn-ink" href="#/shop">Continue shopping</a></div></div></section>`;
+  if(!cart.length)return `<section class="band page"><div class="wrap empty">${ico("i-bag")}<h1 class="disp">Your bag is empty</h1><p>Add a few pieces before you check out.</p><a class="btn btn-ink" href="#/shop">Go to shop</a></div></section>`;
+  const c=store.get("cust",{}),n=cart.reduce((a,i)=>a+i.q,0),dm=c.d||"accra",pm=c.pay||"wa";
+  const f=(id,lbl,val,extra="")=>`<label class="fld" id="f_${id}"><span>${lbl}</span><input id="co_${id}" value="${esc(val||"")}" ${extra}></label>`;
+  return `<section class="band page" style="padding-top:20px"><div class="wrap co">
+  <div class="head"><a href="#cart" class="muted" data-act="cart" style="font-size:14px">‹ Back to bag</a><h1 class="disp">Checkout</h1>
+    <div class="costeps"><span class="on"><i>1</i>Details</span><b></b><span class="on"><i>2</i>Delivery</span><b></b><span><i>3</i>Confirm</span></div></div>
+  <div style="display:grid;gap:14px">
+    <div class="cocard"><h2><span class="n">1</span>Your details</h2><div class="cogrid two">
+      ${f("n","Full name",c.n,'autocomplete="name" placeholder="e.g. Kwame Mensah"')}
+      ${f("p","Phone / WhatsApp number",c.p,'autocomplete="tel" inputmode="tel" placeholder="e.g. 024 000 0000"')}
+      ${f("e",'Email <span class="opt">(optional)</span>',c.e,'type="email" autocomplete="email" placeholder="you@example.com"')}
+    </div></div>
+    <div class="cocard"><h2><span class="n">2</span>Delivery</h2>
+      <div class="opts">
+        <label class="opt-c"><input type="radio" name="dm" value="accra" ${dm==="accra"?"checked":""}><span><b>Same-day delivery in Accra</b><small>Orders confirmed before 2pm arrive the same day.</small></span>${ico("i-bolt")}</label>
+        <label class="opt-c"><input type="radio" name="dm" value="nation" ${dm==="nation"?"checked":""}><span><b>Nationwide delivery</b><small>All regions, usually 1 to 3 working days.</small></span>${ico("i-truck")}</label>
+      </div>
+      <div class="cogrid two" style="margin-top:14px">
+        <label class="fld" id="f_r">Region<select id="co_r">${REGIONS.map(r=>`<option ${(c.r||"Greater Accra")===r?"selected":""}>${r}</option>`).join("")}</select></label>
+        ${f("c","City / town",c.c,'autocomplete="address-level2" placeholder="e.g. Accra"')}
+        ${f("l","Area and landmark",c.l,'autocomplete="street-address" placeholder="e.g. Osu, near Oxford Street"')}
+        ${f("g",'GhanaPost GPS <span class="opt">(optional)</span>',c.g,'placeholder="e.g. GA-123-4567"')}
+      </div>
+      <label class="fld" style="margin-top:12px"><span>Note for us <span class="opt">(optional)</span></span><textarea id="co_o" rows="2" placeholder="Preferred delivery time, gift note…">${esc(c.o||"")}</textarea></label>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">The delivery fee depends on your location. We confirm it on WhatsApp before you pay.</p>
+    </div>
+    <div class="cocard"><h2><span class="n">3</span>Payment</h2><div class="opts">
+      <label class="opt-c"><input type="radio" name="pm" value="wa" ${pm!=="online"||!CONFIG.paystackKey?"checked":""}><span><b>Confirm on WhatsApp</b><small>We confirm your order and delivery fee, then you pay by Mobile Money.</small></span>${ico("i-wa")}</label>
+      ${CONFIG.paystackKey?`<label class="opt-c"><input type="radio" name="pm" value="online" ${pm==="online"?"checked":""}><span><b>Pay online now</b><small>Mobile Money or card, secured by Paystack. Delivery fee is settled on WhatsApp.</small></span>${ico("i-card")}</label>`:""}
+    </div></div>
+  </div>
+  <aside class="cocard cosum"><h2>Order summary <span class="muted" style="font-weight:400;font-size:14px">(${n})</span></h2>
+    ${cart.map(i=>{const p=byId[i.id];return `<div class="coi"><a class="im" href="#/p/${p.id}"><img src="${img(p.i[0],140)}" alt=""><em>${i.q}</em></a><div><h4>${esc(p.t)}</h4><small>Size ${i.s} · ${ghs(p.p)} each</small></div><span class="price">${ghs(p.p*i.q)}</span></div>`}).join("")}
+    <div class="sum"><span class="muted">Subtotal</span><span class="price">${ghs(total())}</span></div>
+    <div class="sum"><span class="muted">Delivery</span><span>Confirmed on WhatsApp</span></div>
+    <div class="sum tot" style="padding-top:10px;border-top:1px solid var(--line)"><span>Total</span><span class="price">${ghs(total())}</span></div>
+    <div class="cobar" style="margin-top:16px"><div class="tl"><span>${n} item${n>1?"s":""} · + delivery</span><b>${ghs(total())}</b></div>
+      <button class="btn btn-wa" data-act="placeorder" id="coBtn">${ico("i-wa")} Place order</button><p class="coerr" id="coErr"></p></div>
+    <div class="cosecure">${ico("i-chat")} Nothing is charged until you confirm with us.</div>
+  </aside></div></section>`};
 V.notfound=()=>`<section class="band"><div class="wrap empty"><h1 class="disp">Page not found</h1><a class="btn btn-ink" href="#/shop">Go to shop</a></div></section>`;
 
 /* router */
@@ -629,7 +753,8 @@ const route=()=>{
   if(h==="cart"){openCart();return}
   const [a,b]=h.split("/");
   const key=a||"home";
-  document.body.classList.toggle("pp",key==="p");
+  document.body.classList.toggle("pp",key==="p");document.body.classList.toggle("cp",key==="checkout"&&!h.startsWith("checkout/done")&&cart.length>0);
+  $$("#menu [data-m]").forEach(m=>m.classList.toggle("on",m.dataset.m===key));
   let html;
   if(key==="home")html=V.home();else if(key==="shop")html=V.shop(b);else if(key==="p")html=V.product(decodeURIComponent(b||""));else if(V[key]&&key!=="product")html=V[key]();else html=V.notfound();
   app.innerHTML=html;window.scrollTo(0,0);
@@ -689,18 +814,23 @@ const showToast=(id,size)=>{const p=byId[id],n=cart.reduce((a,i)=>a+i.q,0);
 const renderCart=()=>{const b=$("#cartBody"),f=$("#cartFoot");
   if(!cart.length){b.innerHTML=`<div class="empty">${ico("i-bag")}<p>Your bag is empty.</p><a class="btn btn-ink" href="#/shop">Start shopping</a></div>`;f.innerHTML="";f.hidden=true;return}
   f.hidden=false;const c=store.get("cust",{});
-  b.innerHTML=cart.map((i,k)=>{const p=byId[i.id];return `<div class="ci"><a href="#/p/${p.id}"><img src="${img(p.i[0],160)}" alt=""></a><div><h4>${esc(p.t)}</h4><small>Size ${i.s} · ${ghs(p.p)}</small><div style="margin-top:6px"><span class="step"><button data-act="cq" data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-act="cq" data-k="${k}" data-d="1" aria-label="More">+</button></span></div></div><div style="display:grid;justify-items:end;gap:6px"><span class="price">${ghs(p.p*i.q)}</span><button class="rm" data-act="crm" data-k="${k}" aria-label="Remove">${ico("i-trash")}</button></div></div>`}).join("")+
-  `<div style="display:grid;gap:12px;margin-top:18px"><label class="fld">Full name<input id="cuN" value="${esc(c.n||"")}" autocomplete="name" placeholder="e.g. Kwame Mensah"></label><label class="fld">Phone<input id="cuP" value="${esc(c.p||"")}" autocomplete="tel" inputmode="tel" placeholder="e.g. 024 000 0000"></label><label class="fld">Delivery location<input id="cuL" value="${esc(c.l||"")}" autocomplete="street-address" placeholder="Area, city, landmark"></label></div>`;
+  b.innerHTML=cart.map((i,k)=>{const p=byId[i.id];return `<div class="ci"><a href="#/p/${p.id}"><img src="${img(p.i[0],160)}" alt=""></a><div><h4>${esc(p.t)}</h4><small>Size ${i.s} · ${ghs(p.p)}</small><div style="margin-top:6px"><span class="step"><button data-act="cq" data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${i.q}</span><button data-act="cq" data-k="${k}" data-d="1" aria-label="More">+</button></span></div></div><div style="display:grid;justify-items:end;gap:6px"><span class="price">${ghs(p.p*i.q)}</span><button class="rm" data-act="crm" data-k="${k}" aria-label="Remove">${ico("i-trash")}</button></div></div>`}).join("");
   f.innerHTML=`<div class="sum"><span class="muted">Subtotal</span><span class="price">${ghs(total())}</span></div><div class="sum"><span class="muted">Delivery</span><span>Confirmed on WhatsApp</span></div><div class="sum tot"><span>Total</span><span class="price">${ghs(total())}</span></div>
-  <button class="btn btn-wa" data-act="checkout">${ico("i-wa")} Checkout on WhatsApp · ${ghs(total())}</button>
-  ${CONFIG.paystackKey?`<button class="btn btn-line" data-act="paystack">${ico("i-card")} Pay online (MoMo / card)</button>`:""}
-  <p id="cErr" class="muted" style="margin:0;font-size:13px;text-align:center"></p>`};
-const cust=()=>{const c={n:$("#cuN").value.trim(),p:$("#cuP").value.trim(),l:$("#cuL").value.trim()};store.set("cust",c);return c};
+  <a class="btn btn-gold" href="#/checkout" data-act="tocheckout">Checkout · ${ghs(total())}</a>
+  <button class="btn btn-line" data-act="close">Continue shopping</button>`};
+const cust=()=>{const v=k=>($("#co_"+k)?.value||"").trim(),q=n=>$(`input[name=${n}]:checked`)?.value;const c={n:v("n"),p:v("p"),e:v("e"),r:v("r"),c:v("c"),l:v("l"),g:v("g"),o:v("o"),d:q("dm")||"accra",pay:q("pm")||"wa"};store.set("cust",c);return c};
+const orderRef=()=>{const d=new Date();return "PW-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase()};
 const orderText=c=>{const lines=cart.map((i,k)=>{const p=byId[i.id];return `${k+1}. *${p.t}*\n   Size: ${i.s}  ·  Qty: ${i.q}  ·  ${ghs(p.p*i.q)}\n   ${location.origin+location.pathname}#/p/${p.id}`});
-  return `Hello ${CONFIG.brand} 👋\nI'd like to place an order:\n\n${lines.join("\n\n")}\n\n🧾 *Total: ${ghs(total())}* (+ delivery)\n\n👤 Name: ${c.n}\n📞 Phone: ${c.p}\n📍 Delivery: ${c.l}\n\nPlease confirm availability and the delivery fee. Thank you!`};
-const needCust=()=>{const c=cust();if(!c.n||!c.l||!c.p){$("#cErr").textContent="Please add your name, phone and delivery location.";$("#cErr").style.color="#c0392b";(!c.n?$("#cuN"):!c.p?$("#cuP"):$("#cuL")).focus();return null}return c};
-const payStack=c=>{const go=()=>{try{const h=PaystackPop.setup({key:CONFIG.paystackKey,email:(c.p.replace(/\D/g,"")||"customer")+"@premiumwear.customer",amount:total()*100,currency:"GHS",metadata:{name:c.n,phone:c.p,location:c.l,items:cart.map(i=>byId[i.id].t+" ("+i.s+") x"+i.q).join("; ")},callback:r=>{window.open(waURL(orderText(c)+"\n\n✅ Paid online. Ref: "+r.reference),"_blank");cart=[];saveCart();renderCart()}});h.openIframe()}catch(e){$("#cErr").textContent="Online payment could not start. Please checkout on WhatsApp."}};
-  if(window.PaystackPop)return go();const s=document.createElement("script");s.src="https://js.paystack.co/v1/inline.js";s.onload=go;s.onerror=()=>{$("#cErr").textContent="Online payment is unavailable right now. Please checkout on WhatsApp."};document.head.appendChild(s)};
+  const n=cart.reduce((a,i)=>a+i.q,0);
+  return `Hello ${CONFIG.brand} 👋\nI'd like to place an order.\n🧾 *Order ${c.ref}*\n\n${lines.join("\n\n")}\n\n*Items:* ${n}\n*Subtotal: ${ghs(total())}* (+ delivery)\n\n👤 *Name:* ${c.n}\n📞 *Phone:* ${c.p}${c.e?`\n✉️ *Email:* ${c.e}`:""}\n🚚 *Delivery:* ${c.d==="nation"?"Nationwide":"Same-day in Accra"}\n📍 *Address:* ${c.l}, ${c.c}, ${c.r}${c.g?`\n🗺️ *GPS:* ${c.g}`:""}${c.o?`\n📝 *Note:* ${c.o}`:""}\n💳 *Payment:* ${c.pay==="online"?"Paid online":"Mobile Money after confirmation"}\n\nPlease confirm availability and the delivery fee. Thank you!`};
+const needCust=()=>{const c=cust();$$(".fld.bad").forEach(x=>x.classList.remove("bad"));
+  const miss=[["n",!c.n],["p",c.p.replace(/\D/g,"").length<9],["c",!c.c],["l",!c.l]].filter(x=>x[1]).map(x=>x[0]);
+  if(c.e&&!/^\S+@\S+\.\S+$/.test(c.e))miss.push("e");
+  if(miss.length){miss.forEach(k=>$("#f_"+k).classList.add("bad"));$("#coErr").textContent=miss.includes("p")&&c.p?"Please enter a valid phone number.":"Please fill in the highlighted fields.";const el=$("#co_"+miss[0]);el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>el.focus({preventScroll:true}),300);return null}
+  $("#coErr").textContent="";c.ref=orderRef();return c};
+const finishOrder=(c,wa)=>{store.set("lastOrder",{ref:c.ref,n:c.n,items:cart.reduce((a,i)=>a+i.q,0),total:total(),wa});cart=[];saveCart();location.hash="#/checkout/done"};
+const payStack=c=>{const go=()=>{try{const h=PaystackPop.setup({key:CONFIG.paystackKey,email:(c.p.replace(/\D/g,"")||"customer")+"@premiumwear.customer",amount:total()*100,currency:"GHS",metadata:{name:c.n,phone:c.p,location:c.l,items:cart.map(i=>byId[i.id].t+" ("+i.s+") x"+i.q).join("; ")},callback:r=>{const w=waURL(orderText(c)+"\n\n✅ Paystack ref: "+r.reference);window.open(w,"_blank");finishOrder(c,w)}});h.openIframe()}catch(e){$("#coErr").textContent="Online payment could not start. Please choose Confirm on WhatsApp."}};
+  if(window.PaystackPop)return go();const s=document.createElement("script");s.src="https://js.paystack.co/v1/inline.js";s.onload=go;s.onerror=()=>{$("#coErr").textContent="Online payment is unavailable right now. Please choose Confirm on WhatsApp."};document.head.appendChild(s)};
 
 /* wishlist */
 const saveWish=()=>{store.set("wish",wish);$$("[data-wl]").forEach(e=>{e.textContent=wish.length||"";e.dataset.n=wish.length})};
@@ -739,13 +869,14 @@ document.addEventListener("click",e=>{
   else if(a==="tab"){$$(".tabs button").forEach(b=>b.classList.toggle("on",b===t));[0,1,2].forEach(i=>$("#tabp"+i).hidden=i!==+t.dataset.t)}
   else if(a==="cq"){const i=cart[+t.dataset.k];i.q=Math.max(1,Math.min(20,i.q+ +t.dataset.d));saveCart();renderCart()}
   else if(a==="crm"){cart.splice(+t.dataset.k,1);saveCart();renderCart()}
-  else if(a==="checkout"){const c=needCust();if(c)window.open(waURL(orderText(c)),"_blank")}
-  else if(a==="paystack"){const c=needCust();if(c)payStack(c)}
+  else if(a==="tocheckout"){closeAll();location.hash==="#/checkout"?route():location.hash="#/checkout"}
+  else if(a==="placeorder"){const c=needCust();if(!c)return;if(c.pay==="online"&&CONFIG.paystackKey)payStack(c);else{const w=waURL(orderText(c));window.open(w,"_blank");finishOrder(c,w)}}
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="fq"){V.shop.st.q=e.target.value;filterShop(location.hash.split("/")[2])}
 });
 document.addEventListener("change",e=>{
+  if(e.target.name==="dm"||e.target.name==="pm"){cust();if(e.target.value==="accra"&&$("#co_r")){$("#co_r").value="Greater Accra"}}
   if(e.target.id==="fsize"){V.shop.st.size=e.target.value;filterShop(location.hash.split("/")[2])}
   if(e.target.id==="fsort"){V.shop.st.sort=e.target.value;filterShop(location.hash.split("/")[2])}
 });
